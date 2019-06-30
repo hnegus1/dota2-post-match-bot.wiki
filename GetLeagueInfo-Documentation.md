@@ -41,7 +41,7 @@ From what I can tell...
 | 2 | Non-DPC Events |
 | 1 | Unknown |
 
-Overall, I wouldn't recommend using this system to distinguish between tournament tiers unless you are distinguishing DPC events from other events. Many low-key, semi-pro leagues can be bundles in the same tier as an international ESL event for example.
+Overall, I wouldn't recommend using this system to distinguish between tournament tiers unless you are distinguishing DPC events from other events. Many low-key, semi-pro leagues can be bundled in the same tier as an international ESL event for example.
 ## region
 
 | Region ID| Region |
