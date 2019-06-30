@@ -253,6 +253,16 @@ In the event that the tournament does not used node_groups, you are stuck with j
 | team_id_1 | The Dota 2 Team ID of team 1 |
 | team_id_2 | The Dota 2 Team ID of team 2 | 
 
+## series type
+
+| Series Type ID | Description | 
+| -- | -- |
+| 0 | Best of One |
+| 1 | Best of Three |
+| 2 | Best of Five |
+
+There is no ID for best of twos.  
+
 # registered_players
 
 In terms of finding a list of players that played for a specific team in a specific tournament, this node is pretty useless. The reason being is that it automatically updates the rosters based on the present day. Eg- if you look at the registered players for TI8, It'll say w33 is playing for Liquid instead of Matumbaman. 
