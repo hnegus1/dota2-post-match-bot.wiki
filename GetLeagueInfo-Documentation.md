@@ -31,7 +31,7 @@ Contains some basic information on the tournament
 | registration_period | Unknown |
 
 ## tier
-From what I can tell...
+From what I can tell...  
 |Tier| Description |
 |--|--|
 | 5 | The International |
