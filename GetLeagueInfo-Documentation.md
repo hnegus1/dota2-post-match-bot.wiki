@@ -32,6 +32,7 @@ Contains some basic information on the tournament
 
 ## tier
 From what I can tell...  
+
 |Tier| Description |
 |--|--|
 | 5 | The International |
@@ -39,8 +40,10 @@ From what I can tell...
 | 3 | DPC Minor Events|
 | 2 | Non-DPC Events |
 | 1 | Unknown |
+
 Overall, I wouldn't recommend using this system to distinguish between tournament tiers unless you are distinguishing DPC events from other events. Many low-key, semi-pro leagues can be bundles in the same tier as an international ESL event for example.
 ## region
+
 | Region ID| Region |
 |--|--|
 | 1 | North America |
@@ -49,16 +52,22 @@ Overall, I wouldn't recommend using this system to distinguish between tournamen
 | 4 | CIS |
 | 5 | China |
 | 6 | South-East Asia |
+
 *Proof that NA is the number 1 region* ;)
 
 ## status
+
 | Status ID | Description |
 |--|--|
 | 5 | Finished |
 | 3 | *Just finished? Or could be ongoing*  |
+
 The rest is unknown. Need to track a league through its life-cycle to gain more information
+
 # prize_pool
+
 Documents a tournaments prize pool
+
 |Node| Description |
 |--|--|
 | base_prize_pool | The base prize pool before crowdfunding/Valve's contribution for DPC events|
@@ -67,18 +76,24 @@ Documents a tournaments prize pool
 | prize_pool_items | Steam items that contribute to the prize pool of the tournament|
 
 ## prize_pool_items
+
 Steam items that contribute to the prize pool of the tournament. Most of this stuff I am heavily assuming what it is.
+
 |Node| Description |
 |--|--|
 | item_def | *The steam item ID* |
 | sales_stop_timestamp | *The time in which the item is removed from sale* |
 | revenue_pct | The percentage of revenue from the item that goes towards the prize pool |
 | revenue_cents_per_sale | *The number of cents from each sale that goes towards the prize pool (heavily assumed)*|   
+
 # admins
+
 No tournaments seem to use this node so I can't document what it is. I would assume it has something to do with the details of the TOs - potentially used for qualifiers, etc?
 
 # streams
+
 Information about the tournament streams (twitch, steamtv, etc)
+
 | Node | Description |
 |--|--|
 | stream_id | Stream ID (Appears to be unique for each URL) |
@@ -89,7 +104,9 @@ Information about the tournament streams (twitch, steamtv, etc)
 | vod_url | The VOD URL (TOs don't seem to use this) |
 
 ## language
+
 Because ISO 639.2 is too much hassle...
+
 | Language ID | Language |
 |--|--|
 | 0 | English |
@@ -97,18 +114,25 @@ Because ISO 639.2 is too much hassle...
 | 8 | Russian |
 
 This is all I have so far. Please let me know if you find any more.
+
 ## broadcast_provider
+
 The streaming platform
+
 |Broadcast Provider ID| Streaming Platform |
 |--|--|
 | 1 | Steam TV |
 | 2 | Twitch |
 | 100 | ESL |
+
 Again, this is all I have. Please let me know if you find any more.
+
 # node_groups
+
 The tournament bracket itself. Most DPC events use this. Many international tournaments may opt to not use it in which case series_infos should be examined instead.
 
 Also note that occasionally these nodes are not used by TOs or not used in the correct way - starting times for series can be 0, node groups from a year ago can still be ongoing, etc.
+
 |Node| Description |
 |--|--|
 | name | The name of the node (ie- 'group stage' or 'playoffs' |
@@ -134,7 +158,9 @@ Also note that occasionally these nodes are not used by TOs or not used in the c
 | node_groups | Any child node groups that the node group has (eg - group stages will often have a bunch of node groups to represent each group) | 
 
 ## phase
+
 The phase of the tournament.
+
 | Phase ID | Description |
 |--|--|
 | 1 | Qualifier |
@@ -142,7 +168,9 @@ The phase of the tournament.
 | 3 | Playoffs |
 
 ## region
+
 The region that the node group takes place in
+
 | Region ID| Region |
 |--|--|
 | 1 | North America |
@@ -153,7 +181,9 @@ The region that the node group takes place in
 | 6 | South-East Asia |
 
 ## team_standings
+
 As mentioned, the safe bet here is that if the response has a standing field, then it's an accurate ranking. Otherwise, it's kind of useless. 
+
 | Node | Description |
 |--|--|
 | standing | The team's standing within a node group |
@@ -167,7 +197,9 @@ As mentioned, the safe bet here is that if the response has a standing field, th
 | losses | The number of losses a team has. Not used by some TOs |
 
 ## nodes
+
 Essentially represents a series in a node group
+
 |Node| Description  |
 |--|--|
 | name | The given name of a node. Sometimes it's blank. Other times, it has a helpful name like 'UB Quarterfinal' or something. |
@@ -191,7 +223,9 @@ Essentially represents a series in a node group
 | incoming_node_id_2 | For a series whose participants are determined for a previous round, the incoming node id represents one of the nodes from whence it came. |
 
 Note that this service is a lot slower to update than the SteamPowered API. 
+
 ### node_type
+
 |Node Type ID| Description |
 |--|--|
 | 1 | Best of One  |
@@ -200,13 +234,16 @@ Note that this service is a lot slower to update than the SteamPowered API.
 | 4 | Best of Two (*The technology is here!*) | 
 
 ### matches
+
 |Node| Description |
 |--|--|
 | match_id | The Dota 2 match ID used by Valve and third-party sites |
 | winning_team_id | The Dota2 team ID of the team who won the match |
 
 # series_infos
+
 In the event that the tournament does not used node_groups, you are stuck with just a list of series. These series are not in sequence (ie- the grand finals of a tournament will not be the last element in the list)
+
 | Node | Description |
 |--|--|
 | series_id | The Dota 2 Series ID used by Valve and third-party websites |
@@ -215,12 +252,15 @@ In the event that the tournament does not used node_groups, you are stuck with j
 | match_ids | A list of all match ids in the series |
 | team_id_1 | The Dota 2 Team ID of team 1 |
 | team_id_2 | The Dota 2 Team ID of team 2 | 
+
 # registered_players
+
 In terms of finding a list of players that played for a specific team in a specific tournament, this node is pretty useless. The reason being is that it automatically updates the rosters based on the present day. Eg- if you look at the registered players for TI8, It'll say w33 is playing for Liquid instead of Matumbaman. 
 
 A better way would probably be to parse a match to check the roster of each team.
 
 Nonetheless...
+
 |Node| Description |
 |--|--|
 | account_id | The Steam account ID of the player |
