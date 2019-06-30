@@ -1,7 +1,7 @@
 
 # Introduction
 
-In addition to the (loosely) [documented](https://wiki.teamfortress.com/wiki/WebAPI) API calls, Valve also has a number of undocumented calls. These have been tracked by [this website](https://steamapi.xpaw.me/#). A lot of the undocumented ones don't work, but some of them are available to us.
+In addition to the (loosely) [documented](https://wiki.teamfortress.com/wiki/WebAPI) API calls, Valve also has a number of undocumented calls. These have been tracked by [this website](https://steamapi.xpaw.me/#). A lot of the undocumented ones don't work, but some of them are available to us (for now at least!).
 
 GetLeagueData contains information on a given tournament, from the name to the prize pool, to the streams, to the tournament bracket. 
 
