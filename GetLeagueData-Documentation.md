@@ -123,7 +123,7 @@ The streaming platform
 |--|--|
 | 1 | Steam TV |
 | 2 | Twitch |
-| 100 | ESL |
+| 100 | Other (I've seen ESL and Huomao)|
 
 Again, this is all I have. Please let me know if you find any more.
 
